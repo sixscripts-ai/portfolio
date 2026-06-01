@@ -1,0 +1,118 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background-color: #07090c;
+  color: #e6edf3;
+  font-family: "Inter Tight", ui-sans-serif, system-ui, sans-serif;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-synthesis: none;
+}
+
+::selection {
+  background: #7afcb1;
+  color: #07090c;
+}
+
+/* Subtle film grain on body */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 3px 3px;
+  z-index: 1;
+  mix-blend-mode: overlay;
+}
+
+/* Hairline divider helper */
+.hairline {
+  border-color: #1f2733;
+}
+
+/* Focus ring */
+:focus-visible {
+  outline: 2px solid #7afcb1;
+  outline-offset: 2px;
+}
+
+/* Mermaid container styling */
+.mermaid-host svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Marker label small caps */
+.label {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #8b96a8;
+}
+
+.label-accent {
+  color: #7afcb1;
+}
+
+/* Button styles */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem;
+  border: 1px solid #1f2733;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #e6edf3;
+  background: transparent;
+  transition: all 200ms ease;
+  position: relative;
+}
+
+.btn:hover {
+  border-color: #7afcb1;
+  color: #7afcb1;
+}
+
+.btn-primary {
+  background: #7afcb1;
+  color: #07090c;
+  border-color: #7afcb1;
+}
+
+.btn-primary:hover {
+  background: #9dffc6;
+  color: #07090c;
+  border-color: #9dffc6;
+}
+
+/* Print styles for resume */
+@media print {
+  body::before {
+    display: none;
+  }
+  .no-print {
+    display: none !important;
+  }
+  body,
+  html {
+    background: #ffffff;
+    color: #0a0a0a;
+  }
+  .printable {
+    color: #0a0a0a;
+  }
+}
